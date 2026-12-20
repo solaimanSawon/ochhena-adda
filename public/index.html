@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>অচেনা আড্ডা — নাম ছাড়াই অচেনা কারো সঙ্গে কথা বলুন</title>
+  <meta name="description" content="সাইনআপ ছাড়া অচেনা একজনের সঙ্গে বাংলা বা ইংরেজিতে লেখা চ্যাট। চ্যাট সাময়িক, বের হলেই মুছে যায়। ১৮+।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <!-- ======================= হোম ======================= -->
+    <section id="view-home" class="view card">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo" aria-hidden="true"><span class="logo-a"></span><span class="logo-b"></span></span>
+          <span class="brand-name">অচেনা আড্ডা</span>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="আলো-অন্ধকার বদলান">☀</button>
+      </header>
+
+      <p class="online-pill"><span class="dot"></span><span id="online-count">সংযোগ হচ্ছে…</span></p>
+
+      <h1>অচেনা কারো সঙ্গে কথা বলুন, নাম ছাড়াই।</h1>
+      <p class="subtitle">একজনের সঙ্গে লেখা চ্যাট। বাংলা বা ইংরেজি, যেভাবে খুশি লিখুন।</p>
+
+      <div class="interests">
+        <p class="interests-label">আগ্রহ বেছে নিন <span>(সর্বোচ্চ ৩টি, না নিলেও চলবে)</span></p>
+        <div id="interest-chips" class="chips"></div>
+      </div>
+
+      <button id="start-btn" class="primary-btn" type="button">চ্যাট শুরু করুন →</button>
+
+      <ul class="claims">
+        <li>✓ সাইনআপ লাগে না</li>
+        <li>✓ চ্যাট সাময়িক</li>
+        <li>✓ বের হলেই মুছে যায়</li>
+      </ul>
+
+      <p class="fine-print">
+        রিপোর্ট করা চ্যাট ছাড়া কোনো কথোপকথন সংরক্ষণ করা হয় না।
+        ব্যবহারকারীর বয়স অবশ্যই ১৮ বছর বা তার বেশি হতে হবে।
+      </p>
+
+      <footer class="footer-links">
+        <button type="button" data-info="help">সাহায্য</button>
+        <button type="button" data-info="terms">শর্তাবলী</button>
+        <button type="button" data-info="privacy">গোপনীয়তা</button>
+      </footer>
+    </section>
+
+    <!-- ======================= নিয়ম ======================= -->
+    <section id="view-rules" class="view card hidden">
+      <button id="rules-back" class="back-btn" type="button">← ফিরে যান</button>
+      <h2>শুরু করার আগে</h2>
+      <ol class="rules-list">
+        <li>আপনার বয়স <strong>১৮ বছর বা তার বেশি</strong> হতে হবে।</li>
+        <li>সম্মান বজায় রাখুন — হয়রানি, ঘৃণামূলক কথা বা যৌন বিষয়বস্তু নিষেধ।</li>
+        <li>ফোন নম্বর, সামাজিক মাধ্যমের নাম, টাকা-পয়সার তথ্যসহ কোনো <strong>ব্যক্তিগত তথ্য দেবেন না</strong>।</li>
+        <li>চ্যাট সাময়িক এবং বের হলেই মুছে যায়। শুধু রিপোর্ট করা চ্যাট নিরাপত্তা যাচাইয়ের জন্য রাখা হয়।</li>
+      </ol>
+      <label class="consent">
+        <input id="consent-check" type="checkbox" />
+        <span>আমি ১৮+ এবং শর্তাবলী ও গোপনীয়তা নীতিতে সম্মত আছি</span>
+      </label>
+      <button id="consent-btn" class="primary-btn" type="button" disabled>এগিয়ে যান →</button>
+    </section>
+
+    <!-- ======================= অপেক্ষা ======================= -->
+    <section id="view-waiting" class="view card hidden">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>অচেনা কাউকে খোঁজা হচ্ছে…</h2>
+      <p class="subtitle" id="waiting-text">আরেকজন এলেই চ্যাট শুরু হবে।</p>
+      <p class="waiting-time" id="waiting-time">০ সেকেন্ড</p>
+      <button id="cancel-wait-btn" class="ghost-btn" type="button">বাতিল করুন</button>
+    </section>
+
+    <!-- ======================= চ্যাট ======================= -->
+    <section id="view-chat" class="view chat-card hidden">
+      <header class="chat-header">
+        <div>
+          <p class="chat-title"><span class="dot"></span> অচেনা একজন</p>
+          <p class="chat-sub" id="shared-interests"></p>
+        </div>
+        <div class="chat-actions">
+          <button id="report-btn" class="small-btn danger" type="button">রিপোর্ট</button>
+          <button id="block-btn" class="small-btn" type="button">ব্লক</button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <p id="typing" class="typing hidden">অচেনা জন লিখছেন…</p>
+
+      <div class="composer">
+        <button id="next-btn" class="next-btn" type="button" title="পরের জন">পরের জন</button>
+        <textarea id="message-input" rows="1" maxlength="1000"
+          placeholder="বার্তা লিখুন…" aria-label="বার্তা লিখুন"></textarea>
+        <button id="send-btn" class="send-btn" type="button" aria-label="পাঠান">➤</button>
+      </div>
+      <button id="end-btn" class="end-link" type="button">চ্যাট শেষ করে বের হয়ে যান</button>
+    </section>
+
+    <!-- ======================= শেষ ======================= -->
+    <section id="view-ended" class="view card hidden">
+      <h2 id="ended-title">চ্যাট শেষ হয়েছে</h2>
+      <p class="subtitle" id="ended-text">কথোপকথনটি মুছে ফেলা হয়েছে।</p>
+      <button id="again-btn" class="primary-btn" type="button">নতুন চ্যাট শুরু করুন →</button>
+      <button id="home-btn" class="ghost-btn" type="button">হোমে ফিরুন</button>
+    </section>
+
+    <!-- ======================= তথ্য ======================= -->
+    <section id="view-info" class="view card hidden">
+      <button id="info-back" class="back-btn" type="button">← ফিরে যান</button>
+      <div id="info-content" class="info-content"></div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

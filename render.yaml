@@ -1,0 +1,16 @@
+# Render Blueprint — এক ক্লিকে ডিপ্লয়ের সেটিং
+# Render ড্যাশবোর্ডে New -> Blueprint দিয়ে এই রেপো বাছলেই এই ফাইল পড়ে
+# সার্ভিস তৈরি হবে। ফ্রি প্ল্যান: ১৫ মিনিট ফাঁকা থাকলে ঘুমিয়ে যায়,
+# পরের ভিজিটে জাগতে প্রায় ১ মিনিট লাগে।
+services:
+  - type: web
+    name: ochhena-adda
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
